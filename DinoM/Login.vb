@@ -83,28 +83,18 @@ Public Class Login
             ToastNotification.Show(Me, "Codigo de Usuario y Password Incorrecto..!!!".ToUpper, My.Resources.WARNING, 1000, eToastGlowColor.Red, eToastPosition.BottomCenter)
         Else
             If dtUsuario.Rows(0).Item("ydest") = True Then
-
-                gs_user = tbUsuario.Text
-                gi_userNumi = dtUsuario.Rows(0).Item("ydnumi")
-                gi_userRol = dtUsuario.Rows(0).Item("ydrol")
-                gi_userSuc = dtUsuario.Rows(0).Item("ydsuc")
-                'gb_userTodasSuc = IIf(dtUsuario.Rows(0).Item("ydall") = 1, True, False)
-                P_Principal.lbUsuario.Text = gs_user
-                _prDesvenecerPantalla()
-
-                Try
-                    Dim dt As DataTable = L_VerConfiguracion()
-                    gi_Ver_Servicios = dt.Rows(0).Item("VerServicios")
-                Catch ex As Exception
-
-                End Try
-
-                If dtUsuario.Rows(0).Item("ydfontsize") = 1 Then
-                    Dim frm As New NroCaja
-                    frm.ShowDialog()
+                Dim dtSys As DataTable = L_VerTablaSY000()
+                Dim Version As String = dtSys.Rows(0).Item("Version")
+                If gs_VersionSistema <> Version And dtUsuario.Rows(0).Item("ydrol") = 16 Then ''16 es el Id de Gerencia
+                    MessageBox.Show("USTED NO TIENE INSTALADO LA ÚLTIMA VERSIÓN DEL SISTEMA, POR FAVOR HACERSE ACTUALIZAR LO MAS PRONTO POSIBLE!!!", "VERSIÓN CADUCADA", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                    _ContinuarLogin(dtUsuario)
+                ElseIf gs_VersionSistema = Version Then
+                    _ContinuarLogin(dtUsuario)
+                Else
+                    MessageBox.Show("USTED NO TIENE INSTALADO LA ÚLTIMA VERSIÓN DEL SISTEMA, POR FAVOR HACERSE ACTUALIZAR. EL SISTEMA SE CERRARÁ.!!!", "VERSIÓN CADUCADA", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                    End
                 End If
 
-                Close()
             Else
                 'ToastNotification.Show(Me, "Usted ya no tiene permiso para acceder al sistema!!!".ToUpper, My.Resources.WARNING, 2000, eToastGlowColor.Red, eToastPosition.BottomCenter)
                 'tbPassword.Focus()
@@ -116,6 +106,29 @@ Public Class Login
 
 
         End If
+    End Sub
+
+    Private Sub _ContinuarLogin(dtUsuario As DataTable)
+        gs_user = tbUsuario.Text
+        gi_userNumi = dtUsuario.Rows(0).Item("ydnumi")
+        gi_userRol = dtUsuario.Rows(0).Item("ydrol")
+        gi_userSuc = dtUsuario.Rows(0).Item("ydsuc")
+        'gb_userTodasSuc = IIf(dtUsuario.Rows(0).Item("ydall") = 1, True, False)
+        P_Principal.lbUsuario.Text = gs_user
+        _prDesvenecerPantalla()
+
+        Try
+            Dim dt As DataTable = L_VerConfiguracion()
+            gi_Ver_Servicios = dt.Rows(0).Item("VerServicios")
+        Catch ex As Exception
+
+        End Try
+
+        If dtUsuario.Rows(0).Item("ydfontsize") = 1 Then
+            Dim frm As New NroCaja
+            frm.ShowDialog()
+        End If
+        Close()
     End Sub
     Private Sub _CargarLogo()
         Try

@@ -30,6 +30,7 @@ Public Class F0_Proforma
     Dim Lote As Boolean = False '1=igual a mostrar las columnas de lote y fecha de Vencimiento
     Dim dtDescuentos As DataTable = Nothing
     Dim Table_Producto As DataTable
+    Public grdetalle2 As New GridEX
 
     Dim dtname As DataTable
 #End Region
@@ -365,6 +366,147 @@ Public Class F0_Proforma
         End With
     End Sub
 
+    Private Sub _prCargarDetallePrecioA(_numi As String)
+        Dim dt As New DataTable
+
+        dt = L_fnDetalleProforma(_numi)
+
+        grdetalle2.DataSource = dt
+        grdetalle2.RetrieveStructure()
+        grdetalle2.AlternatingColors = True
+
+        With grdetalle2.RootTable.Columns("pbnumi")
+            .Width = 100
+            .Caption = "CODIGO"
+            .Visible = False
+        End With
+        With grdetalle2.RootTable.Columns("pbtp1numi")
+            .Width = 90
+            .Visible = False
+        End With
+        With grdetalle2.RootTable.Columns("pbty5prod")
+            .Width = 80
+            .Caption = "COD. DYNASYS"
+            .Visible = True
+        End With
+        With grdetalle2.RootTable.Columns("yfcprod")
+            .Width = 80
+            .Caption = "COD. DELTA"
+            .Visible = True
+        End With
+        With grdetalle2.RootTable.Columns("yfcbarra")
+            .Width = 90
+            .Caption = "COD. BARRAS"
+            .Visible = True
+        End With
+        With grdetalle2.RootTable.Columns("producto")
+            .Caption = "PRODUCTOS"
+            .Width = 400
+            .Visible = True
+            .MaxLines = 3
+            .WordWrap = True
+        End With
+        With grdetalle2.RootTable.Columns("pbest")
+            .Width = 50
+            .CellStyle.TextAlignment = Janus.Windows.GridEX.TextAlignment.Near
+            .Visible = False
+        End With
+        With grdetalle2.RootTable.Columns("pbcmin")
+            .Width = 100
+            .CellStyle.TextAlignment = Janus.Windows.GridEX.TextAlignment.Far
+            .Visible = True
+            .FormatString = "0.00"
+            .Caption = "Cantidad".ToUpper
+        End With
+        With grdetalle2.RootTable.Columns("pbumin")
+            .Width = 50
+            .CellStyle.TextAlignment = Janus.Windows.GridEX.TextAlignment.Far
+            .Visible = False
+        End With
+        With grdetalle2.RootTable.Columns("unidad")
+            .Width = 100
+            .CellStyle.TextAlignment = Janus.Windows.GridEX.TextAlignment.Far
+            .Visible = False
+            .Caption = "Unidad".ToUpper
+        End With
+        With grdetalle2.RootTable.Columns("pbpbas")
+            .Width = 100
+            .CellStyle.TextAlignment = Janus.Windows.GridEX.TextAlignment.Far
+            .Visible = True
+            .FormatString = "0.00"
+            .Caption = "Precio U.".ToUpper
+        End With
+        With grdetalle2.RootTable.Columns("pbptot")
+            .Width = 100
+            .CellStyle.TextAlignment = Janus.Windows.GridEX.TextAlignment.Far
+            .Visible = True
+            .FormatString = "0.00"
+            .Caption = "Total".ToUpper
+        End With
+        With grdetalle2.RootTable.Columns("pbporc")
+            .Width = 100
+            .CellStyle.TextAlignment = Janus.Windows.GridEX.TextAlignment.Far
+            .Visible = False
+            .FormatString = "0.00"
+            .Caption = "P.Desc(%)".ToUpper
+        End With
+        With grdetalle2.RootTable.Columns("pbdesc")
+            .Width = 100
+            .CellStyle.TextAlignment = Janus.Windows.GridEX.TextAlignment.Far
+            .Visible = False
+            .FormatString = "0.00"
+            .Caption = "Descuento".ToUpper
+        End With
+        With grdetalle2.RootTable.Columns("pbtotdesc")
+            .Width = 100
+            .CellStyle.TextAlignment = Janus.Windows.GridEX.TextAlignment.Far
+            .Visible = False
+            .FormatString = "0.00"
+            .Caption = "Total".ToUpper
+        End With
+        With grdetalle2.RootTable.Columns("pbfact")
+            .Width = 50
+            .CellStyle.TextAlignment = Janus.Windows.GridEX.TextAlignment.Near
+            .Visible = False
+        End With
+        With grdetalle2.RootTable.Columns("pbhact")
+            .Width = 50
+            .CellStyle.TextAlignment = Janus.Windows.GridEX.TextAlignment.Near
+            .Visible = False
+        End With
+        With grdetalle2.RootTable.Columns("pbuact")
+            .Width = 50
+            .CellStyle.TextAlignment = Janus.Windows.GridEX.TextAlignment.Near
+            .Visible = False
+        End With
+        With grdetalle2.RootTable.Columns("estado")
+            .Width = 50
+            .CellStyle.TextAlignment = Janus.Windows.GridEX.TextAlignment.Near
+            .Visible = False
+        End With
+        With grdetalle2.RootTable.Columns("img")
+            .Width = 80
+            .Caption = "Eliminar".ToUpper
+            .CellStyle.ImageHorizontalAlignment = ImageHorizontalAlignment.Center
+            .Visible = False
+        End With
+        With grdetalle2.RootTable.Columns("stock")
+            .Width = 120
+            .CellStyle.TextAlignment = Janus.Windows.GridEX.TextAlignment.Near
+            .Visible = False
+        End With
+        With grdetalle2.RootTable.Columns("pbfamilia")
+            .Visible = False
+        End With
+        With grdetalle2
+            .GroupByBoxVisible = False
+            'diseño de la grilla
+            .VisualStyle = VisualStyle.Office2007
+
+            .RecordNavigator = True
+            .RecordNavigatorText = "Productos"
+        End With
+    End Sub
     Private Sub _prCargarProforma()
         Dim dt As New DataTable
         dt = L_fnGeneralProforma(IIf(swMostrar.Value = True, 1, 0))
@@ -908,14 +1050,26 @@ Public Class F0_Proforma
                                                 tbContacto.Text.Trim.ToUpper, tbTelf.Text.Trim, gs_VersionSistema, gs_IPMaquina, gs_UsuMaquina)
 
         If res Then
+
+            tbCodigo.Text = numi
+
+            Dim frm As New F_ElegirPrecio
+            frm.ShowDialog()
+            If frm.Aceptar = True Then
+                P_GenerarReporte(True, 1) ''Con Descuento
+            Else
+                P_GenerarReporte(True, 2) ''Precio A
+            End If
+
             Dim img As Bitmap = New Bitmap(My.Resources.checked, 50, 50)
             ToastNotification.Show(Me, "Código de Proforma ".ToUpper + tbCodigo.Text + " Grabada con éxito.".ToUpper,
                                       img, 2000,
                                       eToastGlowColor.Green,
                                       eToastPosition.TopCenter)
-            tbCodigo.Text = numi
-            _prImprimirReporte()
-            '_prExportarExcelProforma()
+
+
+            ''_prImprimirReporte()
+            ''_prExportarExcelProforma()
             _prCargarProforma()
             _Limpiar()
         Else
@@ -930,6 +1084,14 @@ Public Class F0_Proforma
                                                    tbContacto.Text.Trim.ToUpper, tbTelf.Text.Trim, gs_VersionSistema, gs_IPMaquina, gs_UsuMaquina)
         If res Then
 
+            Dim frm As New F_ElegirPrecio
+            frm.ShowDialog()
+            If frm.Aceptar = True Then
+                P_GenerarReporte(True, 1) ''Con Descuento
+            Else
+                P_GenerarReporte(True, 2) ''Precio A
+            End If
+
             Dim img As Bitmap = New Bitmap(My.Resources.checked, 50, 50)
             ToastNotification.Show(Me, "Código de Proforma ".ToUpper + tbCodigo.Text + " Modificada con éxito.".ToUpper,
                                       img, 2000,
@@ -937,8 +1099,9 @@ Public Class F0_Proforma
                                       eToastPosition.TopCenter
                                       )
 
-            _prImprimirReporte()
-            '_prExportarExcelProforma()
+
+            '' _prImprimirReporte()
+            ''_prExportarExcelProforma()
             _prCargarProforma()
             _prSalir()
         Else
@@ -1839,15 +2002,15 @@ salirIf:
         '    P_GenerarReporte(True)
         'End If
 
-        P_GenerarReporte(True)
+        P_GenerarReporte(True, 1)
     End Sub
-    Sub _prExportarExcelProforma()
+    Sub _prExportarExcelProforma(detalle As GridEX)
         If (Not Directory.Exists(gs_CarpetaRaiz + "\Proformas")) Then
             Directory.CreateDirectory(gs_CarpetaRaiz + "\Proformas")
         End If
         Dim img As Bitmap = New Bitmap(My.Resources.checked, 50, 50)
 
-        If (P_ExportarExcelGlobal(gs_CarpetaRaiz + "\Proformas", grdetalle, "Proforma")) Then
+        If (P_ExportarExcelGlobal(gs_CarpetaRaiz + "\Proformas", detalle, "Proforma")) Then
             L_fnBotonImprimirExportar(gs_VersionSistema, gs_IPMaquina, gs_UsuMaquina, 0, "PROFORMA", "PROFORMA")
             ToastNotification.Show(Me, "SE EXPORTÓ EL DETALLE DE LA PROFORMA DE FORMA ÉXITOSA..!!!",
                                        img, 3000,
@@ -1981,9 +2144,9 @@ salirIf:
         End If
     End Sub
 
-    Private Sub P_GenerarReporte(pdf As Boolean)
+    Private Sub P_GenerarReporte(pdf As Boolean, tipo As Integer)
         Dim dt As DataTable = L_fnReporteProforma(tbCodigo.Text)
-
+        Dim objrep
         'Dim dt As DataTable = CType(grdetalle.DataSource, DataTable)
         'dt = dt.Select("estado=0").CopyToDataTable
         Dim _Ds2 = L_Reporte_Factura_Cia("2")
@@ -1994,7 +2157,12 @@ salirIf:
 
         P_Global.Visualizador = New Visualizador
 
-        Dim objrep As New R_Proforma1
+        If tipo = 1 Then
+            objrep = New R_Proforma1 ''Con Descuento
+        Else
+            objrep = New R_Proforma2 ''Con Precio A
+        End If
+
         objrep.SetDataSource(dt)
 
         objrep.SetParameterValue("ECasaMatriz", _Ds2.Tables(0).Rows(0).Item("scsuc").ToString)
@@ -2031,8 +2199,17 @@ salirIf:
 
     Private Sub btnImprimir_Click(sender As Object, e As EventArgs) Handles btnImprimir.Click
         If (Not _fnAccesible()) Then
-            P_GenerarReporte(False)
-            _prExportarExcelProforma()
+            Dim frm As New F_ElegirPrecio
+            frm.ShowDialog()
+            If frm.Aceptar = True Then
+                P_GenerarReporte(False, 1) ''Con Descuento
+                _prExportarExcelProforma(grdetalle)
+            Else
+                P_GenerarReporte(False, 2) ''Precio A
+                _prCargarDetallePrecioA(tbCodigo.Text)
+                _prExportarExcelProforma(grdetalle2)
+            End If
+
         End If
     End Sub
 

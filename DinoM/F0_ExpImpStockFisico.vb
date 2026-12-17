@@ -235,7 +235,9 @@ Public Class F0_ExpImpStockFisico
                 .Width = 120
                 .Visible = True
             End With
-
+            With grDatos.RootTable.Columns("num")
+                .Visible = False
+            End With
 
             'Habilitar Filtradores
             With grDatos

@@ -609,6 +609,12 @@
     <Compile Include="F1_ExcelRepVenc.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="F1_ExcelRuta.Designer.vb">
+      <DependentUpon>F1_ExcelRuta.vb</DependentUpon>
+    </Compile>
+    <Compile Include="F1_ExcelRuta.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="F1_ProductosVales.Designer.vb">
       <DependentUpon>F1_ProductosVales.vb</DependentUpon>
     </Compile>
@@ -836,6 +842,12 @@
       <DependentUpon>F_CiNitNuevo.vb</DependentUpon>
     </Compile>
     <Compile Include="F_CiNitNuevo.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="F_ElegirPrecio.designer.vb">
+      <DependentUpon>F_ElegirPrecio.vb</DependentUpon>
+    </Compile>
+    <Compile Include="F_ElegirPrecio.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="F_CodigoFicha.designer.vb">
@@ -1174,6 +1186,12 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
+    <Compile Include="Reporte\R_Proforma2.vb">
+      <DependentUpon>R_Proforma2.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
     <Compile Include="Reporte\R_Proforma1.vb">
       <DependentUpon>R_Proforma1.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
@@ -1347,12 +1365,6 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>R_ProductosNoVendidos.rpt</DependentUpon>
       <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="Reporte\R_Proforma2.vb">
-      <DependentUpon>R_Proforma2.rpt</DependentUpon>
-      <AutoGen>True</AutoGen>
-      <SubType>Component</SubType>
-      <DesignTime>True</DesignTime>
     </Compile>
     <Compile Include="Reporte\R_Proforma_010.vb">
       <AutoGen>True</AutoGen>
@@ -1867,6 +1879,9 @@
     <EmbeddedResource Include="F1_ExcelRepVenc.resx">
       <DependentUpon>F1_ExcelRepVenc.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="F1_ExcelRuta.resx">
+      <DependentUpon>F1_ExcelRuta.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="F1_ProductosVales.resx">
       <DependentUpon>F1_ProductosVales.vb</DependentUpon>
     </EmbeddedResource>
@@ -1980,6 +1995,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="F_CiNitNuevo.resx">
       <DependentUpon>F_CiNitNuevo.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="F_ElegirPrecio.resx">
+      <DependentUpon>F_ElegirPrecio.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="F_CodigoFicha.resx">
       <DependentUpon>F_CodigoFicha.vb</DependentUpon>
@@ -2159,6 +2177,10 @@
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>R_MovimientoProdXpeso.vb</LastGenOutput>
     </EmbeddedResource>
+    <EmbeddedResource Include="Reporte\R_Proforma2.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>R_Proforma2.vb</LastGenOutput>
+    </EmbeddedResource>
     <EmbeddedResource Include="Reporte\R_Proforma1.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>R_Proforma1.vb</LastGenOutput>
@@ -2274,10 +2296,6 @@
     <EmbeddedResource Include="Reporte\R_ProductosNoVendidos.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>R_ProductosNoVendidos.vb</LastGenOutput>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Reporte\R_Proforma2.rpt">
-      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>R_Proforma2.vb</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Reporte\R_Proforma_010.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>

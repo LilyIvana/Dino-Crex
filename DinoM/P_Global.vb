@@ -239,9 +239,9 @@ Module P_Global
 
         With mCombo
             .DropDownList.Columns.Clear()
-            .DropDownList.Columns.Add("cod").Width = 60
+            .DropDownList.Columns.Add("cod").Width = 40
             .DropDownList.Columns("cod").Caption = "COD"
-            .DropDownList.Columns.Add("descripcion").Width = 200
+            .DropDownList.Columns.Add("descripcion").Width = 290
             .DropDownList.Columns("descripcion").Caption = "DESCRIPCION"
             .ValueMember = "cod"
             .DisplayMember = "descripcion"

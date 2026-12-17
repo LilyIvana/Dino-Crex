@@ -34,22 +34,18 @@ Public Class P_Principal
             Me.WindowState = FormWindowState.Maximized
             DatosBitacora()
 
-            ''iniciar login de usuario
-            '_prLogin()
+            ''Iniciar Login de usuario
+            _prLogin()
 
-            Dim dt As DataTable = L_VerTablaSY000()
-            Dim Version As String = dt.Rows(0).Item("Version")
-            If gs_VersionSistema = Version Then
-                'iniciar login de usuario
-                _prLogin()
-            Else
-                MessageBox.Show("USTED NO TIENE INSTALADO LA ÚLTIMA VERSIÓN DEL SISTEMA, POR FAVOR HACERSE ACTUALIZAR. EL SISTEMA SE CERRARÁ.!!!", "VERSIÓN CADUCADA", MessageBoxButtons.OK, MessageBoxIcon.Error)
-                End
-            End If
+            'Dim dt As DataTable = L_VerTablaSY000()
+            'Dim Version As String = dt.Rows(0).Item("Version")
 
-
-            'If My.Computer.FileSystem.FileExists(gs_CarpetaRaiz + "\LogoIcoCrex.ico") Then
-            '    Me.Icon = Icon.ExtractAssociatedIcon(gs_CarpetaRaiz + "\LogoIcoCrex.ico")
+            'If gs_VersionSistema = Version Then
+            '    'iniciar login de usuario
+            '    _prLogin()
+            'Else
+            '    MessageBox.Show("USTED NO TIENE INSTALADO LA ÚLTIMA VERSIÓN DEL SISTEMA, POR FAVOR HACERSE ACTUALIZAR. EL SISTEMA SE CERRARÁ.!!!", "VERSIÓN CADUCADA", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            '    End
             'End If
 
         Catch ex As Exception
@@ -60,10 +56,6 @@ Public Class P_Principal
     End Sub
 
 
-    Public Sub _prVerVersion()
-
-
-    End Sub
     Private Sub DatosBitacora()
 
         Dim valorIp As String
@@ -1433,6 +1425,13 @@ Public Class P_Principal
         Dim frm As New F1_ExcelRepVenc
         frm._nameButton = btRepVenc.Name
         frm._modulo = FP_INVENTARIO
+        frm.Show()
+    End Sub
+
+    Private Sub btRepRuta_Click(sender As Object, e As EventArgs) Handles btRepRuta.Click
+        Dim frm As New F1_ExcelRuta
+        frm._nameButton = btRepRuta.Name
+        frm._modulo = FP_VENTAS
         frm.Show()
     End Sub
 

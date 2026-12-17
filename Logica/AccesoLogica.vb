@@ -5697,6 +5697,16 @@ Public Class AccesoLogica
         _Tabla = D_ProcedimientoConParam("Proc_ReporteVentas", _listParam)
         Return _Tabla
     End Function
+    Public Shared Function L_ReporteRuta(fechaI As String, fechaF As String) As DataTable
+        Dim _Tabla As DataTable
+        Dim _listParam As New List(Of Datos.DParametro)
+        _listParam.Add(New Datos.DParametro("@tipo", 16))
+        _listParam.Add(New Datos.DParametro("@fechaI", fechaI))
+        _listParam.Add(New Datos.DParametro("@fechaF", fechaF))
+        _listParam.Add(New Datos.DParametro("@uact", L_Usuario))
+        _Tabla = D_ProcedimientoConParam("Proc_ReporteVentas", _listParam)
+        Return _Tabla
+    End Function
 #End Region
 #Region "REPORTE MIXTO"
     Public Shared Function L_RepMixto(fechaI As String, fechaF As String) As DataTable
